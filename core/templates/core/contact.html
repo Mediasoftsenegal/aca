@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titre %}Contact{% endblock %}
+{% block meta_description %}Contactez l'équipe CLEAR FA Academy — CESAG, Dakar, Sénégal.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur grille grille-2">
+    <div>
+      <span class="eyebrow">Une question ?</span>
+      <h1>Contactez-nous</h1>
+      <p>Notre équipe est à votre disposition pour toute question relative à nos formations, inscriptions ou partenariats.</p>
+      <ul class="liste-infos">
+        <li><b>Adresse</b> {{ site_config.adresse }}</li>
+        <li><b>Téléphone</b> {{ site_config.telephone_contact }}</li>
+        <li><b>E-mail</b> <a href="mailto:{{ site_config.email_contact }}">{{ site_config.email_contact }}</a></li>
+      </ul>
+    </div>
+
+    <div class="formulaire-carte">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="ligne-formulaire">
+          <div class="champ-formulaire">
+            <label for="{{ form.nom.id_for_label }}">Nom complet *</label>
+            {{ form.nom }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.email.id_for_label }}">E-mail *</label>
+            {{ form.email }}
+          </div>
+        </div>
+        <div class="ligne-formulaire">
+          <div class="champ-formulaire">
+            <label for="{{ form.telephone.id_for_label }}">Téléphone</label>
+            {{ form.telephone }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.sujet.id_for_label }}">Sujet</label>
+            {{ form.sujet }}
+          </div>
+        </div>
+        <div class="champ-formulaire" style="margin-bottom:22px;">
+          <label for="{{ form.message.id_for_label }}">Message *</label>
+          {{ form.message }}
+        </div>
+
+        {% include "includes/captcha.html" with id_unique="contact" %}
+
+        <button type="submit" class="btn btn-primaire btn-bloc">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

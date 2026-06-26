@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titre %}Demande envoyée{% endblock %}
+{% block contenu %}
+<section class="section">
+  <div class="conteneur texte-centre" style="max-width:600px;">
+    <h1>Merci pour votre demande !</h1>
+    <p>Votre demande de formation sur mesure a été transmise à l'équipe CLEAR FA Academy. Nous reviendrons vers vous très rapidement pour discuter de votre besoin.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-marine">Retour à l'accueil</a>
+  </div>
+</section>
+{% endblock %}

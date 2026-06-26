@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titre %}Page non trouvée{% endblock %}
+{% block contenu %}
+<section class="section">
+  <div class="conteneur texte-centre" style="max-width:600px;">
+    <h1>404 — Page introuvable</h1>
+    <p>La page que vous recherchez n'existe pas ou a été déplacée.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-marine">Retour à l'accueil</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block titre %}Formations sur mesure{% endblock %}
+{% block meta_description %}CLEAR FA Academy conçoit des formations sur mesure adaptées aux besoins spécifiques des organisations en suivi-évaluation et gestion axée sur les résultats.{% endblock %}
+
+{% block contenu %}
+<section class="banniere" style="padding:64px 0;">
+  <div class="conteneur banniere-contenu">
+    <span class="eyebrow">Service dédié aux organisations</span>
+    <h1>Formations sur mesure</h1>
+    <p class="lead">Une offre conçue avec vous, pour répondre précisément aux besoins de renforcement de capacités de votre organisation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="bloc-contenu">
+      <h2>Notre approche</h2>
+      <p>CLEAR FA conçoit, en concertation avec votre organisation, des parcours de formation adaptés à votre contexte institutionnel, à vos équipes et à vos objectifs de renforcement de capacités en suivi-évaluation et en gestion axée sur les résultats de développement.</p>
+    </div>
+
+    <div class="bloc-contenu">
+      <h2>Méthodologie</h2>
+      <div class="grille grille-4">
+        <div class="atout"><span class="icone">1️⃣</span><h3>Diagnostic</h3><p>Analyse conjointe de vos besoins et de votre contexte.</p></div>
+        <div class="atout"><span class="icone">2️⃣</span><h3>Co-construction</h3><p>Élaboration du programme et des modalités avec vos équipes.</p></div>
+        <div class="atout"><span class="icone">3️⃣</span><h3>Déploiement</h3><p>Animation par nos experts, en présentiel, en ligne ou en hybride.</p></div>
+        <div class="atout"><span class="icone">4️⃣</span><h3>Suivi</h3><p>Évaluation des acquis et accompagnement post-formation.</p></div>
+      </div>
+    </div>
+
+    {% if domaines %}
+    <div class="bloc-contenu">
+      <h2>Domaines d'intervention</h2>
+      <div class="grille grille-3">
+        {% for domaine in domaines %}
+        <div class="atout">
+          <span class="icone">{{ domaine.icone|default:"🎯" }}</span>
+          <h3>{{ domaine.titre }}</h3>
+          <p>{{ domaine.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if references %}
+    <div class="bloc-contenu">
+      <h2>Références</h2>
+      <div class="grille grille-3">
+        {% for reference in references %}
+        <div class="carte">
+          <div class="carte-corps">
+            {% if reference.logo %}<img src="{{ reference.logo.url }}" alt="{{ reference.nom_client }}" style="max-height:48px; width:auto; margin-bottom:10px;">{% endif %}
+            <h3>{{ reference.nom_client }}</h3>
+            <p>{{ reference.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="bloc-contenu" id="demande">
+      <h2>Demander une offre personnalisée</h2>
+      <div class="formulaire-carte">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="ligne-formulaire">
+            <div class="champ-formulaire">
+              <label for="{{ form.organisation.id_for_label }}">Organisation *</label>
+              {{ form.organisation }}
+              {{ form.organisation.errors }}
+            </div>
+            <div class="champ-formulaire">
+              <label for="{{ form.contact_nom.id_for_label }}">Nom du contact *</label>
+              {{ form.contact_nom }}
+              {{ form.contact_nom.errors }}
+            </div>
+          </div>
+          <div class="ligne-formulaire">
+            <div class="champ-formulaire">
+              <label for="{{ form.fonction.id_for_label }}">Fonction</label>
+              {{ form.fonction }}
+            </div>
+            <div class="champ-formulaire">
+              <label for="{{ form.email.id_for_label }}">E-mail *</label>
+              {{ form.email }}
+              {{ form.email.errors }}
+            </div>
+            <div class="champ-formulaire">
+              <label for="{{ form.telephone.id_for_label }}">Téléphone</label>
+              {{ form.telephone }}
+            </div>
+          </div>
+          <div class="ligne-formulaire">
+            <div class="champ-formulaire">
+              <label for="{{ form.pays.id_for_label }}">Pays</label>
+              {{ form.pays }}
+            </div>
+            <div class="champ-formulaire">
+              <label for="{{ form.domaine.id_for_label }}">Domaine concerné</label>
+              {{ form.domaine }}
+            </div>
+            <div class="champ-formulaire">
+              <label for="{{ form.nombre_participants.id_for_label }}">Nombre de participants</label>
+              {{ form.nombre_participants }}
+            </div>
+          </div>
+          <div class="champ-formulaire" style="margin-bottom:18px;">
+            <label for="{{ form.delai_souhaite.id_for_label }}">Délai souhaité</label>
+            {{ form.delai_souhaite }}
+          </div>
+          <div class="champ-formulaire" style="margin-bottom:22px;">
+            <label for="{{ form.besoin_description.id_for_label }}">Décrivez votre besoin *</label>
+            {{ form.besoin_description }}
+            {{ form.besoin_description.errors }}
+          </div>
+
+          {% include "includes/captcha.html" with id_unique="sur-mesure" %}
+
+          <button type="submit" class="btn btn-primaire btn-bloc">Envoyer ma demande</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}{{ bourse.titre }}{% endblock %}
+{% block meta_description %}{{ bourse.description|truncatechars:160 }}{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur" style="max-width:820px;">
+    <p class="fil-ariane"><a href="{% url 'core:home' %}">Accueil</a> / <a href="{% url 'bourses:liste' %}">Bourses</a> / {{ bourse.titre }}</p>
+    <span class="badge">{{ bourse.get_statut_display }}</span>
+    <h1 style="margin-top:14px;">{{ bourse.titre }}</h1>
+
+    <ul class="liste-infos">
+      <li><b>Ouverture</b> {{ bourse.date_ouverture|date:"d F Y" }}</li>
+      <li><b>Date limite</b> {{ bourse.date_limite|date:"d F Y" }}</li>
+      {% if bourse.date_resultats %}<li><b>Résultats</b> {{ bourse.date_resultats|date:"d F Y" }}</li>{% endif %}
+      {% if bourse.couverture %}<li><b>Couverture</b> {{ bourse.couverture }}</li>{% endif %}
+      {% if bourse.formation_associee %}<li><b>Formation</b> <a href="{{ bourse.formation_associee.get_absolute_url }}">{{ bourse.formation_associee.titre }}</a></li>{% endif %}
+    </ul>
+
+    <div class="bloc-contenu">
+      <h2>Présentation</h2>
+      <p>{{ bourse.description|linebreaks }}</p>
+    </div>
+
+    <div class="bloc-contenu">
+      <h2>Conditions d'éligibilité</h2>
+      <p>{{ bourse.conditions|linebreaks }}</p>
+    </div>
+
+    {% if bourse.formulaire %}
+    <a href="{{ bourse.formulaire.url }}" class="btn btn-primaire" target="_blank">⬇ Télécharger le formulaire de candidature</a>
+    {% else %}
+    <a href="{% url 'core:contact' %}" class="btn btn-primaire">Nous contacter pour candidater</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+<footer class="pied">
+  <div class="conteneur">
+    <div class="grille grille-4">
+      <div>
+        <h4>CLEAR FA Academy</h4>
+        <p>{{ site_config.slogan }}</p>
+        <div class="reseaux">
+          {% if site_config.facebook_url %}<a href="{{ site_config.facebook_url }}" aria-label="Facebook">f</a>{% endif %}
+          {% if site_config.linkedin_url %}<a href="{{ site_config.linkedin_url }}" aria-label="LinkedIn">in</a>{% endif %}
+          {% if site_config.twitter_url %}<a href="{{ site_config.twitter_url }}" aria-label="X / Twitter">X</a>{% endif %}
+          {% if site_config.youtube_url %}<a href="{{ site_config.youtube_url }}" aria-label="YouTube">▶</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="{% url 'formations:liste' %}">Formations</a></li>
+          <li><a href="{% url 'sur_mesure:page' %}">Formations sur mesure</a></li>
+          <li><a href="{% url 'formateurs:liste' %}">Formateurs</a></li>
+          <li><a href="{% url 'ressources:liste' %}">Ressources</a></li>
+          <li><a href="{% url 'bourses:liste' %}">Bourses</a></li>
+          <li><a href="{% url 'alumni:liste' %}">Alumni</a></li>
+          <li><a href="{% url 'certifications:liste' %}">Certifications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources utiles</h4>
+        <ul>
+          {% if site_config.catalogue_pdf %}<li><a href="{{ site_config.catalogue_pdf.url }}">Catalogue des formations</a></li>{% endif %}
+          <li><a href="{{ PARENT_SITE_URL }}">Site institutionnel clearfa.org</a></li>
+          <li><a href="{% url 'inscriptions:formulaire' %}">S'inscrire à une formation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>{{ site_config.adresse }}</li>
+          <li>{{ site_config.telephone_contact }}</li>
+          <li><a href="mailto:{{ site_config.email_contact }}">{{ site_config.email_contact }}</a></li>
+          <li><a href="{% url 'core:contact' %}" class="btn btn-petit btn-secondaire" style="margin-top:8px;">Nous écrire</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      &copy; {% now "Y" %} CLEAR Afrique francophone (CLEAR FA) — CESAG, Dakar. Tous droits réservés. ·
+      CLEAR FA Academy est le sous-site Formations de <a href="{{ PARENT_SITE_URL }}">clearfa.org</a>.
+    </div>
+  </div>
+</footer>

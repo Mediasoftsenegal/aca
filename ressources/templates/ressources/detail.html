@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titre %}{{ ressource.titre }}{% endblock %}
+{% block meta_description %}{{ ressource.description|truncatechars:160 }}{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur" style="max-width:820px;">
+    <p class="fil-ariane"><a href="{% url 'core:home' %}">Accueil</a> / <a href="{% url 'ressources:liste' %}">Ressources</a> / {{ ressource.titre }}</p>
+    <span class="badge badge-marine">{{ ressource.categorie.nom }}</span>
+    <h1 style="margin-top:14px;">{{ ressource.titre }}</h1>
+    <p style="color:var(--gris-600);">
+      Publié le {{ ressource.date_publication|date:"d F Y" }}{% if ressource.auteur_ou_source %} · {{ ressource.auteur_ou_source }}{% endif %}
+    </p>
+
+    {% if ressource.image_couverture %}
+    <img src="{{ ressource.image_couverture.url }}" alt="{{ ressource.titre }}" style="border-radius:16px; margin:24px 0;">
+    {% endif %}
+
+    <div class="bloc-contenu">
+      <p>{{ ressource.description|linebreaks }}</p>
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      {% if ressource.fichier %}
+      <a href="{{ ressource.fichier.url }}" class="btn btn-primaire" target="_blank">⬇ Télécharger le document</a>
+      {% endif %}
+      {% if ressource.lien_externe %}
+      <a href="{{ ressource.lien_externe }}" class="btn btn-outline" target="_blank">🔗 Accéder à la ressource</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

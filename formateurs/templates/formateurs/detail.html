@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titre %}{{ formateur.nom_complet }}{% endblock %}
+{% block meta_description %}{{ formateur.nom_complet }} — {{ formateur.fonction_titre }}. Expert·e CLEAR FA Academy.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <p class="fil-ariane"><a href="{% url 'core:home' %}">Accueil</a> / <a href="{% url 'formateurs:liste' %}">Formateurs</a> / {{ formateur.nom_complet }}</p>
+
+    <div class="entete-fiche">
+      <div>
+        <h1>{{ formateur.civilite }} {{ formateur.nom_complet }}</h1>
+        <p class="lead" style="color:var(--gris-600);">{{ formateur.fonction_titre }}{% if formateur.pays %} — {{ formateur.pays }}{% endif %}</p>
+        {% if formateur.liste_expertises %}
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:14px 0;">
+          {% for expertise in formateur.liste_expertises %}<span class="badge badge-marine">{{ expertise }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        {% if formateur.linkedin_url %}<a href="{{ formateur.linkedin_url }}" class="btn btn-outline btn-petit">Profil LinkedIn</a>{% endif %}
+      </div>
+      <div class="entete-fiche-image" style="aspect-ratio:1/1; max-width:320px;">
+        {% if formateur.photo %}
+          <img src="{{ formateur.photo.url }}" alt="{{ formateur.nom_complet }}">
+        {% else %}
+          <div class="avatar-placeholder" style="width:100%; height:100%; font-size:3rem; border-radius:16px;">{{ formateur.prenom|slice:":1" }}{{ formateur.nom|slice:":1" }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="bloc-contenu">
+      <h2>Biographie</h2>
+      <p>{{ formateur.biographie|linebreaks }}</p>
+    </div>
+
+    {% if formateur.publications.all %}
+    <div class="bloc-contenu">
+      <h2>Publications</h2>
+      <ul class="liste-documents">
+        {% for publication in formateur.publications.all %}
+        <li>
+          {% if publication.fichier %}<a href="{{ publication.fichier.url }}" target="_blank">📄 {{ publication.titre }}{% if publication.annee %} ({{ publication.annee }}){% endif %}</a>
+          {% elif publication.lien %}<a href="{{ publication.lien }}" target="_blank">🔗 {{ publication.titre }}{% if publication.annee %} ({{ publication.annee }}){% endif %}</a>
+          {% else %}<span style="display:block; padding:12px 16px;">{{ publication.titre }}{% if publication.annee %} ({{ publication.annee }}){% endif %}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if formateur.formations.all %}
+    <div class="bloc-contenu">
+      <h2>Formations dispensées</h2>
+      <div class="grille grille-3">
+        {% for formation in formateur.formations.all %}
+        <article class="carte">
+          <div class="carte-corps">
+            <h3><a href="{{ formation.get_absolute_url }}">{{ formation.titre }}</a></h3>
+            <div class="carte-meta"><span>📅 {{ formation.date_debut|date:"d M Y" }}</span></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

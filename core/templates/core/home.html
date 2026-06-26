@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titre %}Accueil{% endblock %}
+{% block meta_description %}CLEAR FA Academie — formations, ateliers et certifications en suivi-évaluation, données probantes et innovation publique pour l'Afrique francophone.{% endblock %}
+
+{% block contenu %}
+
+<section class="banniere"
+  {% if site_config.banniere_image %}
+  style="background-image: url('{{ site_config.banniere_image.url }}');"
+  {% endif %}>
+  <div class="conteneur">
+    <div class="banniere-contenu">
+      <span class="eyebrow">CLEAR Afrique francophone</span>
+      <h1>{{ site_config.banniere_titre }}</h1>
+      <p class="lead">{{ site_config.banniere_soustitre }}</p>
+      <div class="banniere-actions">
+        <a href="{% url 'formations:liste' %}" class="btn btn-primaire">Découvrir les formations</a>
+        {% if site_config.catalogue_pdf %}
+        <a href="{{ site_config.catalogue_pdf.url }}" target="_blank" class="btn btn-secondaire">Télécharger le catalogue</a>
+        {% else %}
+        <a href="{% url 'core:contact' %}" class="btn btn-secondaire">Télécharger le catalogue</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="conteneur">
+  <div class="chiffres">
+    {% for chiffre in chiffres_cles %}
+    <div class="chiffre-carte">
+      <div class="valeur">{{ chiffre.icone }} {{ chiffre.valeur }}</div>
+      <div class="libelle">{{ chiffre.libelle }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Programme</span>
+      <h2>Formations à venir</h2>
+      <p>Renforcez vos compétences en suivi-évaluation, données probantes et gestion axée sur les résultats.</p>
+    </div>
+
+    {% if formations_a_la_une %}
+    <div class="grille grille-3">
+      {% for formation in formations_a_la_une %}
+      <article class="carte">
+        <div class="carte-image">
+          {% if formation.image %}
+            <img src="{{ formation.image.url }}" alt="{{ formation.titre }}">
+          {% else %}
+            <div class="placeholder">🎓</div>
+          {% endif %}
+        </div>
+        <div class="carte-corps">
+          {% if formation.theme %}<span class="badge badge-marine">{{ formation.theme.nom }}</span>{% endif %}
+          <h3><a href="{{ formation.get_absolute_url }}">{{ formation.titre }}</a></h3>
+          <div class="carte-meta">
+            <span>📅 {{ formation.date_debut|date:"d M Y" }}{% if formation.date_fin %} – {{ formation.date_fin|date:"d M Y" }}{% endif %}</span>
+            <span>📍 {{ formation.lieu_affiche }}</span>
+          </div>
+        </div>
+        <div class="carte-pied">
+          <span class="prix">{% if formation.prix %}{{ formation.prix }} {{ formation.devise }}{% else %}Sur devis{% endif %}</span>
+          <a href="{{ formation.get_absolute_url }}" class="btn btn-outline btn-petit">Voir la fiche</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="message-vide">Le calendrier des prochaines formations sera bientôt disponible. Revenez vite !</p>
+    {% endif %}
+
+    <p class="texte-centre" style="margin-top:32px;">
+      <a href="{% url 'formations:liste' %}" class="btn btn-marine">Voir toutes les formations</a>
+    </p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Notre différence</span>
+      <h2>Pourquoi choisir CLEAR FA ?</h2>
+    </div>
+    <div class="grille grille-4">
+      {% for atout in atouts %}
+      <div class="atout">
+        <span class="icone">{{ atout.icone|default:"⭐" }}</span>
+        <h3>{{ atout.titre }}</h3>
+        <p>{{ atout.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if temoignages %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Ils nous font confiance</span>
+      <h2>Témoignages de participants</h2>
+    </div>
+    <div class="carrousel" data-carrousel>
+      <div class="carrousel-piste">
+        {% for temoignage in temoignages %}
+        <div class="temoignage-carte">
+          {% if temoignage.photo %}
+            <img src="{{ temoignage.photo.url }}" class="temoignage-photo" alt="{{ temoignage.nom }}">
+          {% else %}
+            <div class="temoignage-photo avatar-placeholder">{{ temoignage.nom|slice:":1" }}</div>
+          {% endif %}
+          <p class="contenu">« {{ temoignage.contenu }} »</p>
+          <p class="auteur">{{ temoignage.nom }}</p>
+          <p class="role">{{ temoignage.fonction }}{% if temoignage.organisation %}, {{ temoignage.organisation }}{% endif %}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="carrousel-nav"></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if partenaires %}
+<section class="section section--alt">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Ils nous accompagnent</span>
+      <h2>Nos partenaires</h2>
+    </div>
+      <div class="grille grille-4">
+      {% for partenaire in partenaires %}
+        {% if partenaire.site_web %}<a href="{{ partenaire.site_web }}">{% endif %}
+        <img src="{{ partenaire.logo.url }}"  alt="{{ partenaire.nom }}" title="{{ partenaire.nom }}">
+        {% if partenaire.site_web %}</a>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

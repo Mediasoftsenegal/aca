@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block titre %}Formations{% endblock %}
+{% block meta_description %}Catalogue des formations CLEAR FA Academy : suivi-évaluation, données probantes, gestion axée sur les résultats. Filtrez par thème, modalité, durée et pays.{% endblock %}
+
+{% block contenu %}
+<section class="section" style="padding-bottom:0;">
+  <div class="conteneur">
+    <div class="section-titre" style="margin-bottom:28px;">
+      <span class="eyebrow">Catalogue</span>
+      <h1>Nos formations</h1>
+      <p>Recherchez une formation par mot-clé ou affinez par thème, modalité, durée et pays.</p>
+    </div>
+
+    <div class="filtres" data-filtre-auto>
+      <form method="get">
+        <div class="champ" style="flex:2; min-width:220px;">
+          <label for="q">Recherche</label>
+          <input type="text" id="q" name="q" placeholder="Titre, mot-clé..." value="{{ filtres_actifs.q }}">
+        </div>
+        <div class="champ">
+          <label for="theme">Thème</label>
+          <select id="theme" name="theme">
+            <option value="">Tous les thèmes</option>
+            {% for theme in themes %}
+            <option value="{{ theme.slug }}" {% if filtres_actifs.theme == theme.slug %}selected{% endif %}>{{ theme.nom }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="champ">
+          <label for="modalite">Modalité</label>
+          <select id="modalite" name="modalite">
+            <option value="">Toutes</option>
+            {% for valeur, libelle in modalite_choices %}
+            <option value="{{ valeur }}" {% if filtres_actifs.modalite == valeur %}selected{% endif %}>{{ libelle }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="champ">
+          <label for="duree">Durée</label>
+          <select id="duree" name="duree">
+            <option value="">Toutes</option>
+            {% for code, libelle, plage in tranches_duree %}
+            <option value="{{ code }}" {% if filtres_actifs.duree == code %}selected{% endif %}>{{ libelle }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="champ">
+          <label for="pays">Pays</label>
+          <select id="pays" name="pays">
+            <option value="">Tous les pays</option>
+            {% for p in pays_liste %}
+            <option value="{{ p.id }}" {% if filtres_actifs.pays == p.id|stringformat:"s" %}selected{% endif %}>{{ p.nom }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="champ" style="flex:0;">
+          <label>&nbsp;</label>
+          <button type="submit" class="btn btn-marine">Filtrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="conteneur">
+    {% if formations %}
+    <div class="grille grille-3">
+      {% for formation in formations %}
+      <article class="carte">
+        <div class="carte-image">
+          {% if formation.image %}
+            <img src="{{ formation.image.url }}" alt="{{ formation.titre }}">
+          {% else %}
+            <div class="placeholder">🎓</div>
+          {% endif %}
+        </div>
+        <div class="carte-corps">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            {% if formation.theme %}<span class="badge badge-marine">{{ formation.theme.nom }}</span>{% endif %}
+            <span class="badge badge-gris">{{ formation.get_modalite_display }}</span>
+          </div>
+          <h3><a href="{{ formation.get_absolute_url }}">{{ formation.titre }}</a></h3>
+          <div class="carte-meta">
+            <span>📅 {{ formation.date_debut|date:"d M Y" }}</span>
+            <span>📍 {{ formation.lieu_affiche }}</span>
+            <span>⏱ {{ formation.duree_jours }} j.</span>
+          </div>
+        </div>
+        <div class="carte-pied">
+          <span class="prix">{% if formation.prix %}{{ formation.prix }} {{ formation.devise }}{% else %}Sur devis{% endif %}</span>
+          <a href="{{ formation.get_absolute_url }}" class="btn btn-outline btn-petit">Voir la fiche</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}<a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">‹ Précédent</a>{% endif %}
+      <span class="actif">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?{% if request.GET.urlencode %}{{ request.GET.urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">Suivant ›</a>{% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <p class="message-vide">Aucune formation ne correspond à votre recherche. Essayez d'autres critères ou <a href="{% url 'formations:liste' %}">réinitialisez les filtres</a>.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

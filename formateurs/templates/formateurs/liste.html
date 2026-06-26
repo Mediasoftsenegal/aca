@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titre %}Formateurs{% endblock %}
+{% block meta_description %}Découvrez le réseau d'experts internationaux de CLEAR FA Academy : biographies, domaines d'expertise et formations dispensées.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Réseau d'experts</span>
+      <h1>Nos formateurs</h1>
+      <p>Plus de 100 formateurs internationaux, praticiens et académiques, au service du renforcement des capacités en Afrique francophone.</p>
+    </div>
+
+    <div class="filtres" data-filtre-auto style="margin-bottom:30px;">
+      <form method="get">
+        <div class="champ" style="flex:3;">
+          <label for="q">Rechercher un·e formateur·rice</label>
+          <input type="text" id="q" name="q" placeholder="Nom, expertise..." value="{{ request.GET.q }}">
+        </div>
+        <div class="champ" style="flex:0;">
+          <label>&nbsp;</label>
+          <button type="submit" class="btn btn-marine">Rechercher</button>
+        </div>
+      </form>
+    </div>
+
+    {% if formateurs %}
+    <div class="grille grille-4">
+      {% for formateur in formateurs %}
+      <a href="{{ formateur.get_absolute_url }}" class="carte" style="text-decoration:none;">
+        <div class="carte-image" style="aspect-ratio:1/1;">
+          {% if formateur.photo %}
+            <img src="{{ formateur.photo.url }}" alt="{{ formateur.nom_complet }}">
+          {% else %}
+            <div class="avatar-placeholder" style="width:100%;height:100%;font-size:1.8rem;border-radius:0;">{{ formateur.prenom|slice:":1" }}{{ formateur.nom|slice:":1" }}</div>
+          {% endif %}
+        </div>
+        <div class="carte-corps">
+          <h3 style="margin-bottom:2px;">{{ formateur.civilite }} {{ formateur.nom_complet }}</h3>
+          <p style="color:var(--gris-600); font-size:.9rem; margin:0;">{{ formateur.fonction_titre }}</p>
+          {% if formateur.pays %}<p style="color:var(--gris-600); font-size:.85rem; margin:0;">📍 {{ formateur.pays }}</p>{% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">‹ Précédent</a>{% endif %}
+      <span class="actif">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant ›</a>{% endif %}
+    </div>
+    {% endif %}
+    {% else %}
+    <p class="message-vide">Aucun formateur ne correspond à votre recherche.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

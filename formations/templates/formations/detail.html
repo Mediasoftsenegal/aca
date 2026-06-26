@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block titre %}{{ formation.titre }}{% endblock %}
+{% block meta_description %}{{ formation.resume|default:formation.description|truncatechars:160 }}{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <p class="fil-ariane"><a href="{% url 'core:home' %}">Accueil</a> / <a href="{% url 'formations:liste' %}">Formations</a> / {{ formation.titre }}</p>
+
+    <div class="entete-fiche">
+      <div>
+        {% if formation.theme %}<span class="badge badge-marine">{{ formation.theme.nom }}</span>{% endif %}
+        {% if formation.statut == 'inscriptions_ouvertes' %}<span class="badge">Inscriptions ouvertes</span>{% endif %}
+        <h1 style="margin-top:14px;">{{ formation.titre }}</h1>
+        {% if formation.resume %}<p class="lead" style="font-size:1.1rem; color:var(--gris-600);">{{ formation.resume }}</p>{% endif %}
+
+        <ul class="liste-infos">
+          <li><b>Dates</b> {{ formation.date_debut|date:"d F Y" }}{% if formation.date_fin %} au {{ formation.date_fin|date:"d F Y" }}{% endif %}</li>
+          <li><b>Durée</b> {{ formation.duree_jours }} jour{{ formation.duree_jours|pluralize }}</li>
+          <li><b>Modalité</b> {{ formation.get_modalite_display }}</li>
+          <li><b>Lieu</b> {{ formation.lieu_affiche }}</li>
+          <li><b>Prix</b> {% if formation.prix %}{{ formation.prix }} {{ formation.devise }}{% else %}Sur devis — nous contacter{% endif %}</li>
+          {% if formation.places_disponibles %}<li><b>Places</b> {{ formation.places_disponibles }} disponibles</li>{% endif %}
+        </ul>
+
+        <a href="{% url 'inscriptions:formulaire' %}?formation={{ formation.slug }}" class="btn btn-primaire">S'inscrire à cette formation</a>
+      </div>
+      <div class="entete-fiche-image">
+        {% if formation.image %}
+          <img src="{{ formation.image.url }}" alt="{{ formation.titre }}">
+        {% else %}
+          <div class="placeholder" style="height:100%;">🎓</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="bloc-contenu">
+      <h2>Présentation</h2>
+      <p>{{ formation.description|linebreaks }}</p>
+    </div>
+
+    {% if formation.objectifs_pedagogiques %}
+    <div class="bloc-contenu">
+      <h2>Objectifs pédagogiques</h2>
+      <p>{{ formation.objectifs_pedagogiques|linebreaks }}</p>
+    </div>
+    {% endif %}
+
+    {% if programme_lignes %}
+    <div class="bloc-contenu">
+      <h2>Programme détaillé</h2>
+      <div class="timeline">
+        {% for ligne in programme_lignes %}
+        <div>{{ ligne }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if formation.public_cible %}
+    <div class="bloc-contenu">
+      <h2>Public cible</h2>
+      <p>{{ formation.public_cible|linebreaks }}</p>
+    </div>
+    {% endif %}
+
+    {% if formation.methodes_pedagogiques %}
+    <div class="bloc-contenu">
+      <h2>Méthodes pédagogiques</h2>
+      <p>{{ formation.methodes_pedagogiques|linebreaks }}</p>
+    </div>
+    {% endif %}
+
+    {% if formation.formateurs.all %}
+    <div class="bloc-contenu">
+      <h2>Formateurs</h2>
+      <div class="grille grille-3">
+        {% for formateur in formation.formateurs.all %}
+        <a href="{{ formateur.get_absolute_url }}" class="fiche-formateur-mini">
+          {% if formateur.photo %}
+            <img src="{{ formateur.photo.url }}" alt="{{ formateur.nom_complet }}">
+          {% else %}
+            <div class="avatar-placeholder" style="width:56px;height:56px;">{{ formateur.prenom|slice:":1" }}{{ formateur.nom|slice:":1" }}</div>
+          {% endif %}
+          <span>
+            <strong style="display:block; color:var(--bleu-nuit);">{{ formateur.nom_complet }}</strong>
+            <span style="font-size:.85rem; color:var(--gris-600);">{{ formateur.fonction_titre }}</span>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if formation.documents.all %}
+    <div class="bloc-contenu">
+      <h2>Documents téléchargeables</h2>
+      <ul class="liste-documents">
+        {% for document in formation.documents.all %}
+        <li><a href="{{ document.fichier.url }}" target="_blank">📄 {{ document.titre }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="section--marine" style="border-radius:16px; padding:36px; text-align:center; margin-top:20px;">
+      <h2>Prêt·e à vous inscrire ?</h2>
+      <p>Places limitées — sécurisez votre participation dès aujourd'hui.</p>
+      <a href="{% url 'inscriptions:formulaire' %}?formation={{ formation.slug }}" class="btn btn-primaire">S'inscrire maintenant</a>
+    </div>
+
+    {% if formations_similaires %}
+    <div class="bloc-contenu" style="margin-top:48px;">
+      <h2>Formations similaires</h2>
+      <div class="grille grille-3">
+        {% for f in formations_similaires %}
+        <article class="carte">
+          <div class="carte-image">
+            {% if f.image %}<img src="{{ f.image.url }}" alt="{{ f.titre }}">{% else %}<div class="placeholder">🎓</div>{% endif %}
+          </div>
+          <div class="carte-corps">
+            <h3><a href="{{ f.get_absolute_url }}">{{ f.titre }}</a></h3>
+            <div class="carte-meta"><span>📅 {{ f.date_debut|date:"d M Y" }}</span></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

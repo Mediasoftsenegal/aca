@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titre %}Certifications{% endblock %}
+{% block meta_description %}Attestations, certificats et parcours certifiants à crédits capitalisables proposés par CLEAR FA Academy.{% endblock %}
+
+{% block contenu %}
+<section class="banniere" style="padding:64px 0;">
+  <div class="conteneur banniere-contenu">
+    <span class="eyebrow">Reconnaissance des compétences</span>
+    <h1>Certifications CLEAR FA Academy</h1>
+    <p class="lead">Une reconnaissance officielle de votre parcours de formation, capitalisable dans le temps.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="grille grille-2">
+      <div class="bloc-contenu">
+        <h2>Attestations de participation</h2>
+        {% for attestation in attestations %}
+        <div class="carte" style="margin-bottom:16px;"><div class="carte-corps">
+          <h3>{{ attestation.titre }}</h3>
+          <p>{{ attestation.description }}</p>
+        </div></div>
+        {% empty %}
+        <p class="message-vide">Information à venir.</p>
+        {% endfor %}
+      </div>
+      <div class="bloc-contenu">
+        <h2>Certificats de réussite</h2>
+        {% for certificat in certificats %}
+        <div class="carte" style="margin-bottom:16px;"><div class="carte-corps">
+          <h3>{{ certificat.titre }}</h3>
+          <p>{{ certificat.description }}</p>
+          {% if certificat.criteres_obtention %}<p style="font-size:.85rem; color:var(--gris-600);"><b>Critères :</b> {{ certificat.criteres_obtention }}</p>{% endif %}
+        </div></div>
+        {% empty %}
+        <p class="message-vide">Information à venir.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="conteneur">
+    <div class="section-titre"><span class="eyebrow">Crédits capitalisables</span><h2>Parcours certifiants</h2></div>
+    {% if parcours %}
+    <div class="grille grille-3">
+      {% for p in parcours %}
+      <article class="carte"><div class="carte-corps">
+        <h3>{{ p.titre }}</h3>
+        <p style="color:var(--gris-600); font-size:.9rem;">{{ p.description|truncatewords:25 }}</p>
+        <div class="carte-meta">
+          <span>🎓 {{ p.credits_capitalisables }} crédits</span>
+          {% if p.duree_totale_texte %}<span>⏱ {{ p.duree_totale_texte }}</span>{% endif %}
+        </div>
+        {% if p.formations.all %}
+        <ul style="margin-top:10px; font-size:.88rem;">
+          {% for f in p.formations.all %}<li><a href="{{ f.get_absolute_url }}">{{ f.titre }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div></article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="message-vide">Les parcours certifiants seront bientôt détaillés ici.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

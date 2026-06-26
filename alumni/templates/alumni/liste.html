@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block titre %}Alumni{% endblock %}
+{% block meta_description %}Communauté de pratique des anciens participants CLEAR FA Academy : témoignages, opportunités et événements.{% endblock %}
+
+{% block contenu %}
+<section class="banniere" style="padding:64px 0;">
+  <div class="conteneur banniere-contenu">
+    <span class="eyebrow">Communauté de pratique</span>
+    <h1>Réseau Alumni CLEAR FA</h1>
+    <p class="lead">Plus de 3000 professionnel·les formé·es rejoignent un réseau régional actif d'échange et d'entraide en suivi-évaluation.</p>
+  </div>
+</section>
+
+{% if temoignages %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre"><span class="eyebrow">Témoignages</span><h2>Ils ont suivi nos formations</h2></div>
+    <div class="carrousel" data-carrousel>
+      <div class="carrousel-piste">
+        {% for temoignage in temoignages %}
+        <div class="temoignage-carte">
+          {% if temoignage.photo %}<img src="{{ temoignage.photo.url }}" class="temoignage-photo" alt="{{ temoignage.nom }}">
+          {% else %}<div class="temoignage-photo avatar-placeholder">{{ temoignage.nom|slice:":1" }}</div>{% endif %}
+          <p class="contenu">« {{ temoignage.contenu }} »</p>
+          <p class="auteur">{{ temoignage.nom }}</p>
+          <p class="role">{{ temoignage.fonction }}{% if temoignage.organisation %}, {{ temoignage.organisation }}{% endif %}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="carrousel-nav"></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--alt">
+  <div class="conteneur">
+    <div class="section-titre"><span class="eyebrow">Annuaire</span><h2>La communauté Alumni</h2></div>
+    {% if membres %}
+    <div class="grille grille-4">
+      {% for membre in membres %}
+      <div class="carte">
+        <div class="carte-corps texte-centre">
+          {% if membre.photo %}
+            <img src="{{ membre.photo.url }}" alt="{{ membre.nom_complet }}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 10px;">
+          {% else %}
+            <div class="avatar-placeholder" style="width:72px;height:72px;margin:0 auto 10px;font-size:1.3rem;">{{ membre.nom_complet|slice:":1" }}</div>
+          {% endif %}
+          <h3 style="font-size:1rem;">{{ membre.nom_complet }}</h3>
+          <p style="color:var(--gris-600); font-size:.85rem; margin:0;">{{ membre.fonction_actuelle }}</p>
+          <p style="color:var(--gris-600); font-size:.85rem; margin:0;">{{ membre.organisation_actuelle }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="message-vide">L'annuaire des Alumni sera bientôt disponible.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur grille grille-2">
+    <div>
+      <h2>Opportunités</h2>
+      {% if opportunites %}
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        {% for opp in opportunites %}
+        <div class="carte"><div class="carte-corps">
+          <span class="badge badge-marine">{{ opp.get_type_opportunite_display }}</span>
+          <h3>{{ opp.titre }}</h3>
+          <p style="color:var(--gris-600); font-size:.9rem;">{{ opp.description|truncatewords:25 }}</p>
+          {% if opp.date_limite %}<p style="font-size:.85rem; color:var(--gris-600);">Date limite : {{ opp.date_limite|date:"d M Y" }}</p>{% endif %}
+          {% if opp.lien %}<a href="{{ opp.lien }}" class="btn btn-outline btn-petit" target="_blank">En savoir plus</a>{% endif %}
+        </div></div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="message-vide">Aucune opportunité publiée pour le moment.</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <h2>Événements</h2>
+      {% if evenements_a_venir %}
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        {% for evt in evenements_a_venir %}
+        <div class="carte"><div class="carte-corps">
+          <span class="badge">{{ evt.get_type_evenement_display }}</span>
+          <h3>{{ evt.titre }}</h3>
+          <p style="color:var(--gris-600); font-size:.9rem;">{{ evt.description|truncatewords:25 }}</p>
+          <p style="font-size:.85rem; color:var(--gris-600);">📅 {{ evt.date_debut|date:"d M Y, H:i" }} · 📍 {{ evt.lieu_ou_lien }}</p>
+        </div></div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="message-vide">Aucun événement à venir pour le moment.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

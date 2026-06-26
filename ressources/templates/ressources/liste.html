@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titre %}Ressources{% endblock %}
+{% block meta_description %}Guides, webinaires, études de cas, présentations et outils en suivi-évaluation et données probantes, en libre accès sur CLEAR FA Academy.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Centre de ressources</span>
+      <h1>Ressources pédagogiques</h1>
+      <p>Guides, webinaires, études de cas, présentations et outils pour approfondir vos pratiques.</p>
+    </div>
+
+    <div class="filtres" style="margin-bottom:20px;">
+      <form method="get">
+        <div class="champ" style="flex:3;">
+          <label for="q">Recherche</label>
+          <input type="text" id="q" name="q" placeholder="Titre, auteur, mot-clé..." value="{{ q }}">
+        </div>
+        {% if categorie_active %}<input type="hidden" name="categorie" value="{{ categorie_active }}">{% endif %}
+        <div class="champ" style="flex:0;">
+          <label>&nbsp;</label>
+          <button type="submit" class="btn btn-marine">Rechercher</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="puces-categories">
+      <a href="?{% if q %}q={{ q }}{% endif %}" class="puce-categorie {% if not categorie_active %}actif{% endif %}">Toutes</a>
+      {% for cat in categories %}
+      <a href="?categorie={{ cat.slug }}{% if q %}&q={{ q }}{% endif %}" class="puce-categorie {% if categorie_active == cat.slug %}actif{% endif %}">{{ cat.icone }} {{ cat.nom }}</a>
+      {% endfor %}
+    </div>
+
+    {% if ressources %}
+    <div class="grille grille-3">
+      {% for ressource in ressources %}
+      <article class="carte">
+        <div class="carte-image">
+          {% if ressource.image_couverture %}<img src="{{ ressource.image_couverture.url }}" alt="{{ ressource.titre }}">{% else %}<div class="placeholder">📚</div>{% endif %}
+        </div>
+        <div class="carte-corps">
+          <span class="badge badge-marine">{{ ressource.categorie.nom }}</span>
+          <h3><a href="{{ ressource.get_absolute_url }}">{{ ressource.titre }}</a></h3>
+          <p style="color:var(--gris-600); font-size:.9rem;">{{ ressource.description|truncatewords:18 }}</p>
+        </div>
+        <div class="carte-pied">
+          <span style="color:var(--gris-600); font-size:.82rem;">{{ ressource.date_publication|date:"d M Y" }}</span>
+          <a href="{{ ressource.get_absolute_url }}" class="btn btn-outline btn-petit">Consulter</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">‹ Précédent</a>{% endif %}
+      <span class="actif">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant ›</a>{% endif %}
+    </div>
+    {% endif %}
+    {% else %}
+    <p class="message-vide">Aucune ressource ne correspond à votre recherche.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

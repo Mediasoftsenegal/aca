@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titre %}Inscription{% endblock %}
+{% block meta_description %}Inscrivez-vous à une formation CLEAR FA Academy via notre formulaire centralisé.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Formulaire centralisé</span>
+      <h1>Inscription à une formation</h1>
+      <p>Remplissez ce formulaire pour vous inscrire. Notre équipe confirmera votre place par e-mail.</p>
+    </div>
+
+    <div class="formulaire-carte">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="ligne-formulaire">
+          <div class="champ-formulaire">
+            <label for="{{ form.prenom.id_for_label }}">Prénom *</label>
+            {{ form.prenom }}
+            {{ form.prenom.errors }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.nom.id_for_label }}">Nom *</label>
+            {{ form.nom }}
+            {{ form.nom.errors }}
+          </div>
+        </div>
+        <div class="ligne-formulaire">
+          <div class="champ-formulaire">
+            <label for="{{ form.organisation.id_for_label }}">Organisation *</label>
+            {{ form.organisation }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.fonction.id_for_label }}">Fonction *</label>
+            {{ form.fonction }}
+          </div>
+        </div>
+        <div class="ligne-formulaire">
+          <div class="champ-formulaire">
+            <label for="{{ form.pays.id_for_label }}">Pays *</label>
+            {{ form.pays }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.telephone.id_for_label }}">Téléphone *</label>
+            {{ form.telephone }}
+          </div>
+          <div class="champ-formulaire">
+            <label for="{{ form.email.id_for_label }}">E-mail *</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+        </div>
+        <div class="champ-formulaire" style="margin-bottom:18px;">
+          <label for="{{ form.formation.id_for_label }}">Formation choisie *</label>
+          {{ form.formation }}
+          {{ form.formation.errors }}
+        </div>
+        <div class="champ-formulaire" style="margin-bottom:22px;">
+          <label for="{{ form.message.id_for_label }}">Message complémentaire</label>
+          {{ form.message }}
+        </div>
+
+        {% include "includes/captcha.html" with id_unique="inscription" %}
+
+        <button type="submit" class="btn btn-primaire btn-bloc">Envoyer mon inscription</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

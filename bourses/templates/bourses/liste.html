@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titre %}Bourses{% endblock %}
+{% block meta_description %}Bourses de formation CLEAR FA Academy : disponibilité, conditions d'éligibilité et calendrier des candidatures.{% endblock %}
+
+{% block contenu %}
+<section class="section">
+  <div class="conteneur">
+    <div class="section-titre">
+      <span class="eyebrow">Soutien à la formation</span>
+      <h1>Bourses disponibles</h1>
+      <p>CLEAR FA Academy propose des bourses pour faciliter l'accès aux formations aux professionnel·les et organisations éligibles.</p>
+    </div>
+
+    {% if bourses %}
+    <div class="grille grille-3">
+      {% for bourse in bourses %}
+      <article class="carte">
+        <div class="carte-image">
+          {% if bourse.image %}<img src="{{ bourse.image.url }}" alt="{{ bourse.titre }}">{% else %}<div class="placeholder">🎓</div>{% endif %}
+        </div>
+        <div class="carte-corps">
+          <span class="badge {% if bourse.statut == 'ouverte' %}badge{% else %}badge-gris{% endif %}">{{ bourse.get_statut_display }}</span>
+          <h3><a href="{{ bourse.get_absolute_url }}">{{ bourse.titre }}</a></h3>
+          <p style="color:var(--gris-600); font-size:.9rem;">{{ bourse.description|truncatewords:20 }}</p>
+          <div class="carte-meta"><span>📅 Date limite : {{ bourse.date_limite|date:"d M Y" }}</span></div>
+        </div>
+        <div class="carte-pied">
+          <a href="{{ bourse.get_absolute_url }}" class="btn btn-outline btn-petit">Voir les conditions</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="message-vide">Aucune bourse n'est actuellement publiée. Revenez bientôt pour découvrir nos prochaines opportunités.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

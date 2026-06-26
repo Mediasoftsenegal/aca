@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block titre %}{{ SITE_NAME }}{% endblock %} | CLEAR FA Academy</title>
+<meta name="description" content="{% block meta_description %}CLEAR FA Academy — l'Académie du suivi-évaluation, des données probantes et de l'innovation publique en Afrique francophone.{% endblock %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="barre-utilitaire">
+  <div class="conteneur">
+    <span>CLEAR Afrique francophone — CESAG, Dakar, Sénégal</span>
+    <span><a href="{{ PARENT_SITE_URL }}">← Retour au site institutionnel clearfa.org</a></span>
+  </div>
+</div>
+
+{% include "includes/header.html" %}
+
+<main>
+{% if messages %}
+  <div class="conteneur" style="margin-top:24px;">
+    {% for message in messages %}
+      <div class="alerte-succes">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% block contenu %}{% endblock %}
+</main>
+
+{% include "includes/footer.html" %}
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

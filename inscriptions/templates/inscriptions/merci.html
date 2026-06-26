@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titre %}Inscription envoyée{% endblock %}
+{% block contenu %}
+<section class="section">
+  <div class="conteneur texte-centre" style="max-width:600px;">
+    <h1>Inscription bien reçue !</h1>
+    <p>Merci pour votre inscription. L'équipe CLEAR FA Academy va l'examiner et vous contactera très rapidement pour confirmer votre participation.</p>
+    <a href="{% url 'formations:liste' %}" class="btn btn-marine">Voir d'autres formations</a>
+  </div>
+</section>
+{% endblock %}
